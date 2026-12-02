@@ -2440,5 +2440,91 @@ section {
   }
 }
 
+/* ==========================================================================
+   香積園歌曲頁面樣式
+   ========================================================================== */
+#songs-page.page-view {
+  padding: 20px 16px 32px 16px;
+}
+
+#songs-page .subpage-header {
+  margin: 0 auto 16px auto;
+  padding-bottom: 10px;
+}
+
+.songs-container {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.song-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.song-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-main);
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+
+.song-subtitle {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-sub);
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+}
+
+.songs-video-frame {
+  width: min(100%, 420px, calc(85vh * 9 / 16), calc(max(240px, 100vh - 200px) * 9 / 16));
+  width: min(100%, 420px, calc(85dvh * 9 / 16), calc(max(240px, 100dvh - 200px) * 9 / 16));
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(184, 134, 11, 0.35);
+  box-shadow: 0 6px 20px rgba(44, 24, 16, 0.14);
+  background-color: #1A120E;
+}
+
+.songs-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 85vh;
+  max-height: 85dvh;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  background-color: #1A120E;
+}
+
+@media (max-width: 767px) {
+  #songs-page.page-view {
+    padding: 12px 16px 20px 16px;
+  }
+  #songs-page .subpage-header {
+    margin: 0 auto 12px auto;
+    padding-bottom: 8px;
+  }
+  .song-header {
+    margin-bottom: 12px;
+  }
+  .song-title {
+    font-size: 20px;
+  }
+  .songs-video-frame {
+    width: min(100%, 420px, calc(85vh * 9 / 16), calc(max(240px, 100vh - 184px) * 9 / 16));
+    width: min(100%, 420px, calc(85dvh * 9 / 16), calc(max(240px, 100dvh - 184px) * 9 / 16));
+  }
+}
+
 
 

@@ -616,6 +616,7 @@ function setupNavigation() {
   const gamePage = document.getElementById('game-page');
   const puzzlePage = document.getElementById('puzzle-page');
   const adPage = document.getElementById('ad-page');
+  const songsPage = document.getElementById('songs-page');
   const compositionPage = document.getElementById('composition-page');
   const contactPage = document.getElementById('contact-page');
   
@@ -634,6 +635,7 @@ function setupNavigation() {
   const drawerGameBtn = document.getElementById('drawer-game-btn');
   const drawerPuzzleBtn = document.getElementById('drawer-puzzle-btn');
   const drawerAdBtn = document.getElementById('drawer-ad-btn');
+  const drawerSongsBtn = document.getElementById('drawer-songs-btn');
   const drawerCompositionBtn = document.getElementById('drawer-composition-btn');
   const drawerContactBtn = document.getElementById('drawer-contact-btn');
   
@@ -643,6 +645,7 @@ function setupNavigation() {
   const gameBackBtn = document.getElementById('game-back-btn');
   const puzzleBackBtn = document.getElementById('puzzle-back-btn');
   const adBackBtn = document.getElementById('ad-back-btn');
+  const songsBackBtn = document.getElementById('songs-back-btn');
   const compositionBackBtn = document.getElementById('composition-back-btn');
   const contactBackBtn = document.getElementById('contact-back-btn');
   
@@ -694,7 +697,18 @@ function setupNavigation() {
     });
   }
 
+  function pauseSongsVideo() {
+    const songVideo = document.getElementById('xiangji-song-video');
+    if (songVideo) {
+      songVideo.pause();
+    }
+  }
+
   function showPage(pageId) {
+    if (pageId !== 'songs') {
+      pauseSongsVideo();
+    }
+
     document.querySelectorAll('.page-view').forEach(p => {
       p.classList.remove('active');
     });
@@ -727,6 +741,8 @@ function setupNavigation() {
       });
     } else if (pageId === 'ad') {
       if (adPage) adPage.classList.add('active');
+    } else if (pageId === 'songs') {
+      if (songsPage) songsPage.classList.add('active');
     } else if (pageId === 'composition') {
       if (compositionPage) compositionPage.classList.add('active');
     } else if (pageId === 'contact') {
@@ -744,10 +760,14 @@ function setupNavigation() {
   if (drawerGameBtn) drawerGameBtn.addEventListener('click', () => showPage('game'));
   if (drawerPuzzleBtn) drawerPuzzleBtn.addEventListener('click', () => showPage('puzzle'));
   if (drawerAdBtn) drawerAdBtn.addEventListener('click', () => showPage('ad'));
+  if (drawerSongsBtn) drawerSongsBtn.addEventListener('click', () => showPage('songs'));
   if (drawerCompositionBtn) drawerCompositionBtn.addEventListener('click', () => showPage('composition'));
   if (drawerContactBtn) drawerContactBtn.addEventListener('click', () => showPage('contact'));
   const drawerShopeeBtn = document.getElementById('drawer-shopee-btn');
-  if (drawerShopeeBtn) drawerShopeeBtn.addEventListener('click', () => closeDrawer());
+  if (drawerShopeeBtn) drawerShopeeBtn.addEventListener('click', () => {
+    pauseSongsVideo();
+    closeDrawer();
+  });
   
   if (appLogo) appLogo.addEventListener('click', () => showPage('main'));
   
@@ -756,6 +776,7 @@ function setupNavigation() {
   if (gameBackBtn) gameBackBtn.addEventListener('click', () => showPage('main'));
   if (puzzleBackBtn) puzzleBackBtn.addEventListener('click', () => showPage('main'));
   if (adBackBtn) adBackBtn.addEventListener('click', () => showPage('main'));
+  if (songsBackBtn) songsBackBtn.addEventListener('click', () => showPage('main'));
   if (compositionBackBtn) compositionBackBtn.addEventListener('click', () => showPage('main'));
   if (contactBackBtn) contactBackBtn.addEventListener('click', () => showPage('main'));
   

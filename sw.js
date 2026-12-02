@@ -1,9 +1,9 @@
-const CACHE_NAME = 'wuheyouhao-v57';
+const CACHE_NAME = 'wuheyouhao-v58';
 const urlsToCache = [
   './',
   './index.html',
-  './css/style.css?v=35',
-  './js/app.js?v=42',
+  './css/style.css?v=36',
+  './js/app.js?v=43',
   './data/fortunes.json',
   './audio/youhao.mp3',
   './images/crane_front_v2.jpg',
@@ -71,7 +71,8 @@ const urlsToCache = [
   './images/puzzle_horse_year_couplets.jpg',
   './images/puzzle_meizhou_mazu_seal.jpg',
   './images/puzzle_dari_rulai_zijindan.jpg',
-  './images/puzzle_present_buddha_shakyamuni.jpg'
+  './images/puzzle_present_buddha_shakyamuni.jpg',
+  './images/xiangji_shifu_zhiyin_poster.jpg'
 ];
 
 self.addEventListener('install', e => {
@@ -92,6 +93,13 @@ self.addEventListener('activate', e => {
 });
 
 self.addEventListener('fetch', e => {
+  const url = new URL(e.request.url);
+  // 排除 .mp4 與影片請求，直接交由瀏覽器原生網路處理（不呼叫 e.respondWith），
+  // 避免快取大型影片或干擾 Range (206 Partial Content) 拖曳播放進度
+  if (url.pathname.toLowerCase().endsWith('.mp4') || e.request.destination === 'video') {
+    return;
+  }
+
   const isNavigate = e.request.mode === 'navigate' || e.request.url.includes('index.html');
   if (isNavigate) {
     e.respondWith(
